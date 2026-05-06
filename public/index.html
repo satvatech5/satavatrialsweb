@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satava Trials – Clinical Research in Prosper, TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #134e4a;
+      --primary-light: #0f766e;
+      --accent: #14b8a6;
+      --accent-dark: #0d9488;
+      --green: #059669;
+      --green-dark: #047857;
+      --bg: #f0fdfb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow: 0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,.14);
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── Utilities ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 5rem 0; }
+    .section-alt { background: var(--surface); }
+    .section-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+    .section-sub  { font-size: 1.05rem; color: var(--text-muted); max-width: 680px; }
+    .tag { display: inline-block; background: #ccfbf1; color: var(--accent-dark); font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; letter-spacing: .04em; text-transform: uppercase; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: .95rem; cursor: pointer; text-decoration: none; transition: all .2s; border: none; }
+    .btn-primary { background: var(--primary-light); color: #fff; }
+    .btn-primary:hover { background: var(--primary); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,118,110,.35); }
+    .btn-green   { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.35); }
+    .btn-outline  { background: transparent; color: var(--primary-light); border: 2px solid var(--primary-light); }
+    .btn-outline:hover { background: var(--primary-light); color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); padding: 1.75rem; transition: transform .25s, box-shadow .25s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.1); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; }
+    .nav-brand-logo { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 10px; color: #fff; font-weight: 800; font-size: 1rem; }
+    .nav-brand-text { font-weight: 800; font-size: 1.2rem; color: var(--primary); }
+    .nav-brand-sub { font-size: .75rem; color: var(--text-muted); display: none; }
+    @media(min-width:480px){ .nav-brand-sub { display: block; } }
+    .nav-links { display: none; gap: .25rem; }
+    @media(min-width:900px){ .nav-links { display: flex; } }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: .88rem; font-weight: 500; padding: .4rem .7rem; border-radius: 6px; transition: all .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary-light); background: #f0fdfa; }
+    .nav-cta { display: none; }
+    @media(min-width:900px){ .nav-cta { display: inline-flex; } }
+    .hamburger { background: none; border: none; cursor: pointer; padding: .5rem; display: flex; flex-direction: column; gap: 5px; }
+    @media(min-width:900px){ .hamburger { display: none; } }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+    .hamburger.open span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2){ opacity: 0; }
+    .hamburger.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+    #mobile-nav { display: none; background: var(--surface); border-top: 1px solid var(--border); padding: 1rem 1.5rem 1.5rem; flex-direction: column; gap: .25rem; }
+    #mobile-nav.open { display: flex; }
+    #mobile-nav a { text-decoration: none; color: var(--text); font-weight: 500; padding: .65rem .75rem; border-radius: 8px; transition: background .2s; }
+    #mobile-nav a:hover { background: #f0fdfa; color: var(--primary-light); }
+
+    /* ── HERO ── */
+    #home {
+      padding-top: 68px;
+      background: linear-gradient(135deg, #082f2c 0%, #134e4a 50%, #0a3d39 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .18; pointer-events: none; }
+    .hero-blob-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: -100px; }
+    .hero-blob-2 { width: 350px; height: 350px; background: #34d399; bottom: -80px; left: -80px; }
+    .hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 5rem 1.5rem 4rem; max-width: 800px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(20,184,166,.2); border: 1px solid rgba(20,184,166,.35); color: #5eead4; font-size: .8rem; font-weight: 600; padding: .35rem 1rem; border-radius: 999px; margin-bottom: 1.5rem; }
+    .hero-badge i { font-size: .7rem; }
+    .hero-title { font-size: clamp(2rem, 5.5vw, 3.5rem); font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero-title span { color: #5eead4; }
+    .hero-desc { font-size: 1.1rem; color: #94a3b8; max-width: 560px; margin-bottom: 2.25rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center; }
+    .stat { display: flex; flex-direction: column; align-items: center; }
+    .stat-num { font-size: 1.75rem; font-weight: 800; color: #fff; }
+    .stat-label { font-size: .78rem; color: #94a3b8; letter-spacing: .05em; text-transform: uppercase; }
+    .hero-wave { line-height: 0; }
+    .hero-wave svg { display: block; width: 100%; }
+
+    /* ── CTA CARDS ── */
+    .cta-cards { display: grid; gap: 1.5rem; }
+    @media(min-width:700px){ .cta-cards { grid-template-columns: 1fr 1fr; } }
+    .cta-card { padding: 2rem; border-radius: var(--radius-lg); }
+    .cta-card-volunteer { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 1px solid #99f6e4; }
+    .cta-card-sponsor   { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; }
+    .cta-card-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1rem; }
+    .cta-card-icon-blue  { background: var(--primary-light); color: #fff; }
+    .cta-card-icon-green { background: var(--green); color: #fff; }
+    .cta-card h2 { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: .5rem; }
+    .cta-card p  { color: var(--text-muted); font-size: .95rem; margin-bottom: 1.25rem; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; }
+    .step { flex: 1 1 160px; background: var(--surface); padding: 1.75rem 1.25rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-light), var(--accent)); color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .step-icon { font-size: 1.5rem; color: var(--accent); }
+    .step h3 { font-size: .95rem; font-weight: 700; color: var(--primary); }
+    .step p  { font-size: .82rem; color: var(--text-muted); }
+
+    /* ── STUDY CARDS ── */
+    .study-card { display: flex; flex-direction: column; }
+    .study-card-badge { display: flex; align-items: center; gap: .4rem; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-dark); background: #ccfbf1; padding: .2rem .6rem; border-radius: 999px; width: fit-content; margin-bottom: .75rem; }
+    .study-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: .4rem; }
+    .study-card-meta { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+    .study-card-meta span { font-size: .85rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; }
+    .study-card-comp { font-size: 1.25rem; font-weight: 800; color: var(--green); margin-bottom: 1.25rem; }
+    .study-card .btn { margin-top: auto; width: fit-content; font-size: .85rem; padding: .55rem 1.25rem; }
+
+    /* ── ABOUT ── */
+    .team-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    .team-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border); padding: 1.5rem; text-align: center; }
+    .avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; }
+    .avatar-1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .avatar-2 { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+    .avatar-3 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .team-card h3 { font-weight: 700; color: var(--primary); font-size: 1rem; }
+    .team-card p  { font-size: .85rem; color: var(--text-muted); }
+
+    /* ── VOLUNTEERS ── */
+    .benefit-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+    .benefit-list li { display: flex; align-items: flex-start; gap: .75rem; font-size: .97rem; color: var(--text); }
+    .benefit-list li i { color: var(--green); margin-top: .15rem; font-size: 1rem; flex-shrink: 0; }
+    blockquote.testimonial { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.25rem 1.5rem; font-style: italic; color: var(--text); font-size: .95rem; margin-top: 1.25rem; }
+    blockquote.testimonial cite { display: block; margin-top: .5rem; font-style: normal; font-size: .82rem; font-weight: 600; color: var(--text-muted); }
+
+    /* ── SPONSORS ── */
+    .sponsor-highlight { background: linear-gradient(135deg, var(--primary), #0a3d39); color: #fff; border-radius: var(--radius-lg); padding: 2.5rem; margin-bottom: 2rem; }
+    .sponsor-highlight h2 { color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .sponsor-highlight p  { color: #94a3b8; font-size: 1rem; }
+    .feature-icon { width: 52px; height: 52px; border-radius: 14px; background: #f0fdf4; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+    .feature-icon i { font-size: 1.4rem; color: var(--green); }
+
+    /* ── LOCATIONS ── */
+    .location-card { display: flex; flex-direction: column; gap: .5rem; }
+    .location-card h2 { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: .25rem; }
+    .location-info { display: flex; flex-direction: column; gap: .4rem; }
+    .location-info p { display: flex; align-items: center; gap: .6rem; font-size: .9rem; color: var(--text-muted); }
+    .location-info p i { color: var(--accent); width: 16px; text-align: center; flex-shrink: 0; }
+    .map-embed { width: 100%; height: 220px; border-radius: 10px; border: 0; margin-top: 1rem; background: #e2e8f0; overflow: hidden; }
+    .map-placeholder { width: 100%; height: 220px; border-radius: 10px; background: linear-gradient(135deg, #f1f5f9, #e2e8f0); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: var(--text-muted); font-size: .88rem; margin-top: 1rem; }
+    .map-placeholder i { font-size: 2rem; color: var(--accent); }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: .75rem; max-width: 780px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow .2s; }
+    .faq-item.open { box-shadow: var(--shadow); border-color: #99f6e4; }
+    .faq-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem; background: none; border: none; cursor: pointer; font-size: .97rem; font-weight: 600; color: var(--primary); font-family: inherit; text-align: left; gap: 1rem; }
+    .faq-btn i { font-size: .85rem; color: var(--text-muted); transition: transform .3s; flex-shrink: 0; }
+    .faq-item.open .faq-btn i { transform: rotate(180deg); color: var(--accent); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; padding: 0 1.25rem; font-size: .93rem; color: var(--text-muted); line-height: 1.7; }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.25rem 1.1rem; }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; gap: 2rem; }
+    @media(min-width:768px){ .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; }
+    label { font-size: .85rem; font-weight: 600; color: var(--text); }
+    input, select, textarea { width: 100%; padding: .65rem .9rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: .93rem; font-family: inherit; color: var(--text); background: var(--surface); transition: border-color .2s, box-shadow .2s; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20,184,166,.12); }
+    textarea { resize: vertical; min-height: 110px; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: .85rem; }
+    .contact-item-icon { width: 42px; height: 42px; border-radius: 10px; background: #f0fdfa; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-item-icon i { color: var(--accent-dark); font-size: 1rem; }
+    .contact-item h4 { font-size: .82rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+    .contact-item p  { font-size: .93rem; color: var(--text); font-weight: 500; margin-top: .1rem; }
+    .social-links { display: flex; gap: .75rem; margin-top: .5rem; }
+    .social-link { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; text-decoration: none; font-size: 1rem; transition: background .2s, transform .2s; }
+    .social-link:hover { background: var(--primary-light); transform: translateY(-2px); }
+
+    /* ── BLOG ── */
+    .blog-card { cursor: pointer; }
+    .blog-card-date { font-size: .78rem; color: var(--text-muted); font-weight: 500; margin-bottom: .5rem; }
+    .blog-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-bottom: .4rem; line-height: 1.4; }
+    .blog-card p  { font-size: .88rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .blog-card a  { font-size: .88rem; color: var(--primary-light); font-weight: 600; text-decoration: none; }
+    .blog-card a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer { background: #0a3d39; color: #94a3b8; padding: 3.5rem 0 2rem; }
+    .footer-grid { display: grid; gap: 2rem; margin-bottom: 2.5rem; }
+    @media(min-width:600px){ .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+    .footer-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+    .footer-brand-logo { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: .9rem; }
+    .footer-brand-text { color: #fff; font-weight: 800; font-size: 1.1rem; }
+    footer p { font-size: .88rem; line-height: 1.7; }
+    .footer-col h4 { color: #fff; font-weight: 700; font-size: .88rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .85rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+    .footer-col a { color: #94a3b8; text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; font-size: .82rem; }
+    .footer-bottom a { color: #94a3b8; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ── BACK TO TOP ── */
+    #back-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 44px; height: 44px; background: var(--primary-light); color: #fff; border: none; border-radius: 50%; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1rem; box-shadow: var(--shadow-lg); z-index: 900; transition: background .2s, transform .2s; }
+    #back-top.show { display: flex; }
+    #back-top:hover { background: var(--primary); transform: translateY(-2px); }
+
+    /* ── MISC ── */
+    .divider { width: 64px; height: 4px; background: linear-gradient(90deg, var(--primary-light), var(--accent)); border-radius: 2px; margin: 1rem 0 2rem; }
+    .info-banner { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); border: 1px solid #99f6e4; border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; }
+    .info-banner i { color: var(--accent); font-size: 1.25rem; flex-shrink: 0; margin-top: .1rem; }
+    .info-banner p { font-size: .93rem; color: var(--text); }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-header .section-sub { margin-top: .5rem; }
+
+    @media(max-width:600px){
+      .section { padding: 3.5rem 0; }
+      .hero-content { padding: 3.5rem 1.5rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <div class="nav-brand-logo">ST</div>
+        <div>
+          <div class="nav-brand-text">Satava Trials</div>
+          <div class="nav-brand-sub">Prosper, TX</div>
+        </div>
+      </a>
+
+      <div class="nav-links" id="desktop-nav">
+        <a href="#home" class="active">Home</a>
+        <a href="#studies">Studies</a>
+        <a href="#about">About</a>
+        <a href="#volunteers">Volunteers</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#locations">Locations</a>
+        <a href="#faq">FAQ</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a href="#contact" class="btn btn-primary nav-cta">
+        <i class="fas fa-paper-plane"></i> Get In Touch
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav">
+    <a href="#home">Home</a>
+    <a href="#studies">Current Studies</a>
+    <a href="#about">About Us</a>
+    <a href="#volunteers">For Volunteers</a>
+    <a href="#sponsors">For Sponsors</a>
+    <a href="#locations">Locations</a>
+    <a href="#faq">FAQ</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="home">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-circle-dot"></i> Actively Enrolling</div>
+    <h1 class="hero-title">Today's Research.<br>Tomorrow's Medicine,<br><span>Right Here in Prosper.</span></h1>
+    <p class="hero-desc">Satava Trials connects the Prosper community with no-cost clinical studies and new treatment options. Your journey to advancing medicine starts here.</p>
+    <div class="hero-btns">
+      <a href="#studies" class="btn btn-primary"><i class="fas fa-flask"></i> Browse Studies</a>
+      <a href="#sponsors" class="btn btn-outline" style="color:#5eead4;border-color:#5eead4"><i class="fas fa-handshake"></i> Partner With Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">430K+</div><div class="stat-label">Patient Network</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Partner Practices</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">TX Locations</div></div>
+      <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Cost to Volunteers</div></div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,32 C360,80 1080,-16 1440,32 L1440,60 L0,60 Z" fill="#f8fafc"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════ TWO CTA CARDS ═══════════════════════ -->
+<div class="section section-alt" id="cta-section" style="padding-top:3.5rem;padding-bottom:3.5rem;">
+  <div class="container">
+    <div class="cta-cards">
+      <div class="cta-card cta-card-volunteer">
+        <div class="cta-card-icon cta-card-icon-blue"><i class="fas fa-user-group"></i></div>
+        <h2>For Volunteers</h2>
+        <p>Seek relief from a medical condition or advance healthcare. Explore studies in Prosper and receive no-cost medical care plus compensation.</p>
+        <a href="#studies" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Browse Current Studies</a>
+      </div>
+      <div class="cta-card cta-card-sponsor">
+        <div class="cta-card-icon cta-card-icon-green"><i class="fas fa-handshake"></i></div>
+        <h2>For Sponsors &amp; CROs</h2>
+        <p>Looking for a trusted research partner in Texas? Discover our expertise in rapid study start-up and quality data delivery.</p>
+        <a href="#sponsors" class="btn btn-green"><i class="fas fa-arrow-right"></i> Partner With Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+<div class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="tag">Process</div>
+      <h2 class="section-title" style="margin-top:.75rem;">How It Works</h2>
+      <p class="section-sub" style="margin:0 auto;">From sign-up to compensation — your clinical trial journey in five simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <i class="fas fa-file-alt step-icon"></i>
+        <h3>Submit Form</h3>
+        <p>Tell us about your health.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <i class="fas fa-phone-alt step-icon"></i>
+        <h3>Talk to Screener</h3>
+        <p>A medical professional contacts you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <i class="fas fa-stethoscope step-icon"></i>
+        <h3>Free Consultation</h3>
+        <p>No-cost health exam.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <i class="fas fa-user-check step-icon"></i>
+        <h3>Enroll &amp; Receive Care</h3>
+        <p>Start the study.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <i class="fas fa-hand-holding-dollar step-icon"></i>
+        <h3>Get Compensated</h3>
+        <p>Paid for your time and travel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CURRENT STUDIES ═══════════════════════ -->
+<div class="section section-alt" id="studies">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Now Enrolling</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Current Studies</h2>
+      <p class="section-sub">At Satava Trials, we're always seeking volunteers for a variety of paid clinical studies — from vaccines to chronic disease interventions.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="grid-3" id="studies-grid"></div>
+
+    <div class="info-banner" style="margin-top:2rem;">
+      <i class="fas fa-bell"></i>
+      <p>Don't see a study that fits? <strong>Join our volunteer registry</strong> and we'll contact you when a relevant trial becomes available.
+        <a href="#contact" style="color:var(--primary-light);font-weight:600;"> Join Registry →</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<div class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">About Us</div>
+      <h2 class="section-title" style="margin-top:.75rem;">About Satava Trials</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:3rem;">
+      <div>
+        <h3 style="font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:.6rem;">Our Story</h3>
+        <p style="color:var(--text-muted);line-height:1.8;">Satava Trials was founded in Prosper, Texas, with a clear mission: to bring cutting-edge medical research to our community and empower individuals to participate in shaping the future of medicine. Our roots are here, and our commitment is to our neighbors.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:.6rem;">Mission &amp; Values</h3>
+        <p style="color:var(--text-muted);line-height:1.8;">Our mission is to drive medical advancements through exceptional clinical research services, benefiting both our sponsors and volunteers. We are guided by integrity, compassion, and a relentless pursuit of quality.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.25rem;font-weight:700;color:var(--primary);margin-bottom:1.25rem;">Leadership &amp; Team</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar avatar-1">SC</div>
+        <h3>Dr. Sarah Chen</h3>
+        <p>Medical Director</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar avatar-2">MR</div>
+        <h3>Michael Rivera</h3>
+        <p>Site Director</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar avatar-3">LO</div>
+        <h3>Linda Okafor</h3>
+        <p>Lead Coordinator</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-radius:var(--radius);padding:1.75rem;">
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:.5rem;"><i class="fas fa-location-dot" style="color:var(--accent);margin-right:.5rem;"></i>Deep Local Roots</h3>
+      <p style="color:var(--text-muted);font-size:.95rem;">Serving Prosper, Frisco, Plano, and all of North Texas, we understand the health needs of our diverse community. Our site is conveniently located to provide world-class care close to home.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FOR VOLUNTEERS ═══════════════════════ -->
+<div class="section section-alt" id="volunteers">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Volunteers</div>
+      <h2 class="section-title" style="margin-top:.75rem;">For Volunteers</h2>
+      <p class="section-sub">Participating in a clinical trial at Satava Trials is a safe, rewarding way to access new treatments and advance medicine for everyone — at no cost to you.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-2" style="align-items:start;">
+      <div>
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:1rem;">Why Participate?</h3>
+        <ul class="benefit-list">
+          <li><i class="fas fa-circle-check"></i> Access to potential new treatments</li>
+          <li><i class="fas fa-circle-check"></i> No-cost medical care — consultations, exams, medications</li>
+          <li><i class="fas fa-circle-check"></i> Compensation for time and travel</li>
+          <li><i class="fas fa-circle-check"></i> Help future generations</li>
+          <li><i class="fas fa-circle-check"></i> No insurance or proof of citizenship required</li>
+        </ul>
+
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--primary);margin:1.75rem 0 .75rem;">Safety &amp; Ethics</h3>
+        <p style="color:var(--text-muted);font-size:.93rem;line-height:1.8;">Your safety is our top priority. All trials are FDA-regulated, overseen by an Institutional Review Board (IRB), and follow strict Good Clinical Practice (GCP) guidelines. You will sign an informed consent form before any procedure.</p>
+      </div>
+      <div>
+        <blockquote class="testimonial">
+          "I never knew I could help others while getting such great care. The team in Prosper made me feel safe every step of the way."
+          <cite>— Jane D., Prosper, TX</cite>
+        </blockquote>
+        <div style="margin-top:1.75rem;">
+          <a href="#studies" class="btn btn-primary"><i class="fas fa-flask"></i> Browse Current Studies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FOR SPONSORS ═══════════════════════ -->
+<div class="section" id="sponsors">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Sponsors &amp; CROs</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Your Trusted Research Partner in North Texas</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="sponsor-highlight">
+      <h2>Exceptional Results. Every Trial.</h2>
+      <p>Satava Trials combines rapid start-up, deep community access, and unwavering data quality to deliver exceptional results for your clinical trials.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:2rem;">
+      <div class="card">
+        <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+        <h3 style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">Rapid Study Start-Up</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;">Our dedicated regulatory and contracts team accelerates your timelines.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon"><i class="fas fa-users"></i></div>
+        <h3 style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">Patient Recruitment</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;">Database of over 430,000 patients across 9 partner practices in Texas.</p>
+      </div>
+      <div class="card">
+        <div class="feature-icon"><i class="fas fa-shield-check"></i></div>
+        <h3 style="font-weight:700;color:var(--primary);margin-bottom:.4rem;">Quality Data</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;">FDA-audited processes delivering clean, audit-ready data.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:2rem;">
+      <h3 style="font-weight:700;color:var(--primary);margin-bottom:.5rem;"><i class="fas fa-server" style="color:var(--accent);margin-right:.5rem;"></i>Technology &amp; Infrastructure</h3>
+      <p style="color:var(--text-muted);font-size:.93rem;">We use a centralized Clinical Trial Management System (CTMS) with eSource, eRegulatory, and full remote monitoring capabilities.</p>
+    </div>
+
+    <a href="#contact" class="btn btn-green"><i class="fas fa-handshake"></i> Partner With Us</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ LOCATIONS ═══════════════════════ -->
+<div class="section section-alt" id="locations">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Locations</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Our Locations</h2>
+      <p class="section-sub">All locations are wheelchair accessible and comply with ADA standards.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card location-card">
+        <span class="tag" style="margin-bottom:.75rem;">Main Hub</span>
+        <h2>Prosper</h2>
+        <div class="location-info">
+          <p><i class="fas fa-map-marker-alt"></i>123 Main Street, Prosper, TX 75078</p>
+          <p><i class="fas fa-phone-alt"></i>(555) 987-6543</p>
+          <p><i class="fas fa-clock"></i>Mon–Fri &nbsp;8:00 AM – 5:00 PM</p>
+          <p><i class="fas fa-user-tie"></i>Jon Doe</p>
+        </div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-location-dot"></i>
+          <span>Prosper, TX 75078</span>
+        </div>
+      </div>
+      <div class="card location-card">
+        <span class="tag" style="margin-bottom:.75rem;">Irving Site</span>
+        <h2>Irving</h2>
+        <div class="location-info">
+          <p><i class="fas fa-map-marker-alt"></i>456 Innovation Drive, Suite 200, Irving, TX 75033</p>
+          <p><i class="fas fa-phone-alt"></i>(555) 987-6543</p>
+          <p><i class="fas fa-clock"></i>Mon–Fri &nbsp;8:00 AM – 4:30 PM</p>
+        </div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-location-dot"></i>
+          <span>Irving, TX 75033</span>
+        </div>
+      </div>
+      <div class="card location-card">
+        <span class="tag" style="margin-bottom:.75rem;">Sherman Site</span>
+        <h2>Sherman</h2>
+        <div class="location-info">
+          <p><i class="fas fa-map-marker-alt"></i>789 Commerce Center, Suite 150, Sherman, TX 75092</p>
+          <p><i class="fas fa-phone-alt"></i>(555) 987-6543</p>
+          <p><i class="fas fa-clock"></i>Mon–Fri &nbsp;9:00 AM – 5:00 PM</p>
+        </div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-location-dot"></i>
+          <span>Sherman, TX 75092</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FAQ ═══════════════════════ -->
+<div class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">FAQ</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Frequently Asked Questions</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-btn"><span>What is a clinical trial?</span><i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">A clinical trial is a research study that evaluates the safety and effectiveness of new medications, devices, or treatments under strict FDA oversight. Trials go through multiple phases to ensure safety before reaching the public.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn"><span>Are clinical trials safe?</span><i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Yes. Participant safety is the number one priority. All studies are reviewed by an ethics board (IRB), and you are closely monitored by our medical team throughout the entire trial.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn"><span>Is there any cost to participate?</span><i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">No. Study-related care — including doctor visits, health exams, and investigational medication — is completely free. No insurance is needed, and no proof of citizenship is required.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn"><span>How does compensation work?</span><i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">You are compensated for your time and travel for each completed study visit. The amount varies by study and can be up to several hundred dollars total. Specific amounts are disclosed before enrollment.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn"><span>Can I leave a study after enrolling?</span><i class="fas fa-chevron-down"></i></button>
+        <div class="faq-answer">Yes. Participation is completely voluntary. You may withdraw from a study at any time without penalty and without affecting your regular medical care.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ BLOG ═══════════════════════ -->
+<div class="section section-alt" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Resources</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Blog &amp; Resources</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card blog-card">
+        <div class="blog-card-date">May 2026</div>
+        <h3>5 Things to Know Before Joining a Clinical Trial in Prosper</h3>
+        <p>A helpful guide for first-time participants in North Texas.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="card blog-card">
+        <div class="blog-card-date">April 2026</div>
+        <h3>The Difference Between Phase I, II, and III Trials</h3>
+        <p>Understanding the clinical research phases and what they mean for you.</p>
+        <a href="#">Read More →</a>
+      </div>
+      <div class="card blog-card">
+        <div class="blog-card-date">March 2026</div>
+        <h3>Why Diversity in Clinical Research Matters</h3>
+        <p>How inclusive trials benefit everyone in the community.</p>
+        <a href="#">Read More →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<div class="section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag">Contact</div>
+      <h2 class="section-title" style="margin-top:.75rem;">Get In Touch</h2>
+      <p class="section-sub">Ready to enroll, have questions, or want to partner with us? Reach out — we typically respond within 24 hours.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <form id="contact-form" style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="grid-2" style="gap:.85rem;">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(XXX) XXX-XXXX" />
+        </div>
+        <div class="form-group">
+          <label for="interest">I am interested as a…</label>
+          <select id="interest" name="interest">
+            <option value="">Select one</option>
+            <option value="volunteer">Volunteer / Patient</option>
+            <option value="sponsor">Sponsor / CRO</option>
+            <option value="media">Media</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:fit-content;">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        <div id="form-success" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.85rem 1rem;color:#15803d;font-size:.9rem;font-weight:600;">
+          <i class="fas fa-circle-check"></i> Thank you! We'll be in touch shortly.
+        </div>
+      </form>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Main Office</h4>
+            <p>123 Main Street, Prosper, TX 75078</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+          <div>
+            <h4>Main Line</h4>
+            <p>(555) 987-6543</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-user-tie"></i></div>
+          <div>
+            <h4>Point of Contact</h4>
+            <p>Jon Doe · (555) 987-6543</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email</h4>
+            <p>info@satavatrials.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Mon–Fri &nbsp;8:00 AM – 5:00 PM CST</p>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:.82rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.65rem;">Follow Us</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-logo">ST</div>
+          <div class="footer-brand-text">Satava Trials</div>
+        </div>
+        <p>Advancing medicine through community clinical research in Prosper, Texas and across North Texas.</p>
+        <div class="social-links" style="margin-top:1rem;">
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.12);" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.12);" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#studies">Current Studies</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#volunteers">For Volunteers</a></li>
+          <li><a href="#sponsors">For Sponsors</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:5559876543">(555) 987-6543</a></li>
+          <li><a href="mailto:info@satavatrials.com">info@satavatrials.com</a></li>
+          <li><a href="#locations">Our Locations</a></li>
+          <li><a href="#contact">Contact Form</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Satava Trials. All rights reserved.</span>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Privacy Policy (hidden section linked from footer) -->
+<div id="privacy" style="display:none;"></div>
+
+<!-- Back to top -->
+<button id="back-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script>
+  // ── Study Data ──
+  const studiesData = [
+    { condition: "Norovirus Vaccine", eligibility: "Ages 60+", compensation: "Up to $1,400", location: "Prosper, TX", phase: "Phase III" },
+    { condition: "Alopecia (Hair Loss)", eligibility: "Men 18–65", compensation: "Up to $1,200", location: "Frisco, TX", phase: "Phase II" },
+    { condition: "High Blood Pressure", eligibility: "Adults 18+", compensation: "Up to $850", location: "Prosper, TX", phase: "Phase III" },
+    { condition: "RSV Vaccine", eligibility: "Ages 65+", compensation: "Up to $1,000", location: "Frisco, TX", phase: "Phase III" },
+    { condition: "Type 2 Diabetes", eligibility: "Adults 30–70", compensation: "Up to $1,100", location: "Prosper, TX", phase: "Phase II" },
+  ];
+
+  function renderStudyCard(study) {
+    return `<div class="card study-card">
+      <div class="study-card-badge"><i class="fas fa-circle-dot"></i> ${study.phase}</div>
+      <h3>${study.condition}</h3>
+      <div class="study-card-meta">
+        <span><i class="fas fa-user"></i> ${study.eligibility}</span>
+        <span><i class="fas fa-map-marker-alt"></i> ${study.location}</span>
+      </div>
+      <div class="study-card-comp">${study.compensation}</div>
+      <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Apply Now</a>
+    </div>`;
+  }
+
+  document.getElementById('studies-grid').innerHTML = studiesData.map(renderStudyCard).join('');
+
+  // ── Navbar scroll shadow ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+    document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+
+  // ── Back to top ──
+  document.getElementById('back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ── Hamburger ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }));
+
+  // ── Active nav on scroll ──
+  const sections = ['home','cta-section','how-it-works','studies','about','volunteers','sponsors','locations','faq','blog','contact'];
+  const navAnchors = document.querySelectorAll('#desktop-nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navAnchors.forEach(a => {
+          const href = a.getAttribute('href').slice(1);
+          a.classList.toggle('active', href === id || (href === 'home' && id === 'home'));
+        });
+      }
+    });
+  }, { threshold: 0.35, rootMargin: '-68px 0px 0px 0px' });
+  sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ── Contact form ──
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+  });
+</script>
+</body>
+</html>
